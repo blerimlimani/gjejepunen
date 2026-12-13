@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { Link, NavLink } from "react-router-dom";
+import { Link, NavLink, useNavigate } from "react-router-dom";
+import { useAuth } from "../context/AuthContext.jsx";
 
 const linkClass = ({ isActive }) =>
   `block px-3 py-2 rounded-md font-medium ${
@@ -8,6 +9,14 @@ const linkClass = ({ isActive }) =>
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
+  const { user, logout } = useAuth();
+  const navigate = useNavigate();
+  const isEmployer = user?.role === "employer";
+
+  const handleLogout = () => {
+    logout();
+    navigate("/");
+  };
 
   return (
     <header className="sticky top-0 z-10 border-b border-slate-200 bg-white">
@@ -27,13 +36,30 @@ export default function Navbar() {
         <div className="hidden items-center gap-2 md:flex">
           <NavLink to="/" end className={linkClass}>Home</NavLink>
           <NavLink to="/jobs" end className={linkClass}>Jobs</NavLink>
-          <NavLink to="/login" className={linkClass}>Login</NavLink>
-          <Link
-            to="/post-job"
-            className="rounded-md bg-blue-600 px-4 py-2 font-medium text-white hover:bg-blue-700"
-          >
-            + Post a job
-          </Link>
+          {isEmployer && <NavLink to="/my-jobs" className={linkClass}>My jobs</NavLink>}
+
+          {user ? (
+            <>
+              <span className="px-3 text-sm text-slate-500">Hi, {user.name}</span>
+              <button onClick={handleLogout} className="px-3 py-2 font-medium text-slate-600 hover:text-red-600">
+                Logout
+              </button>
+            </>
+          ) : (
+            <>
+              <NavLink to="/login" className={linkClass}>Login</NavLink>
+              <NavLink to="/register" className={linkClass}>Register</NavLink>
+            </>
+          )}
+
+          {(isEmployer || !user) && (
+            <Link
+              to="/post-job"
+              className="rounded-md bg-blue-600 px-4 py-2 font-medium text-white hover:bg-blue-700"
+            >
+              + Post a job
+            </Link>
+          )}
         </div>
       </nav>
 
@@ -41,9 +67,18 @@ export default function Navbar() {
         <div className="border-t px-4 pb-3 md:hidden" onClick={() => setOpen(false)}>
           <NavLink to="/" end className={linkClass}>Home</NavLink>
           <NavLink to="/jobs" end className={linkClass}>Jobs</NavLink>
-          <NavLink to="/post-job" className={linkClass}>+ Post a job</NavLink>
-          <NavLink to="/login" className={linkClass}>Login</NavLink>
-          <NavLink to="/register" className={linkClass}>Register</NavLink>
+          {isEmployer && <NavLink to="/my-jobs" className={linkClass}>My jobs</NavLink>}
+          {(isEmployer || !user) && <NavLink to="/post-job" className={linkClass}>+ Post a job</NavLink>}
+          {user ? (
+            <button onClick={handleLogout} className="block px-3 py-2 font-medium text-red-600">
+              Logout ({user.name})
+            </button>
+          ) : (
+            <>
+              <NavLink to="/login" className={linkClass}>Login</NavLink>
+              <NavLink to="/register" className={linkClass}>Register</NavLink>
+            </>
+          )}
         </div>
       )}
     </header>

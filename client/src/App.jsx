@@ -1,11 +1,13 @@
 import { Routes, Route } from "react-router-dom";
 import Navbar from "./components/Navbar.jsx";
 import Footer from "./components/Footer.jsx";
+import ProtectedRoute from "./components/ProtectedRoute.jsx";
 import Home from "./pages/Home.jsx";
 import Jobs from "./pages/Jobs.jsx";
 import JobDetails from "./pages/JobDetails.jsx";
 import PostJob from "./pages/PostJob.jsx";
 import EditJob from "./pages/EditJob.jsx";
+import MyJobs from "./pages/MyJobs.jsx";
 import Login from "./pages/Login.jsx";
 import Register from "./pages/Register.jsx";
 import NotFound from "./pages/NotFound.jsx";
@@ -19,10 +21,14 @@ export default function App() {
           <Route path="/" element={<Home />} />
           <Route path="/jobs" element={<Jobs />} />
           <Route path="/jobs/:id" element={<JobDetails />} />
-          <Route path="/jobs/:id/edit" element={<EditJob />} />
-          <Route path="/post-job" element={<PostJob />} />
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
+
+          {/* Employer-only pages */}
+          <Route path="/post-job" element={<ProtectedRoute role="employer"><PostJob /></ProtectedRoute>} />
+          <Route path="/jobs/:id/edit" element={<ProtectedRoute role="employer"><EditJob /></ProtectedRoute>} />
+          <Route path="/my-jobs" element={<ProtectedRoute role="employer"><MyJobs /></ProtectedRoute>} />
+
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>

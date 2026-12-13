@@ -8,11 +8,11 @@ const emptyJob = {
 
 // Used by both "Post a job" and "Edit job"
 export default function JobForm({ initialJob, onSubmit, submitText }) {
-  const [form, setForm] = useState(() =>
-    initialJob
-      ? { ...initialJob, requirements: (initialJob.requirements || []).join("\n") }
-      : emptyJob
-  );
+  const [form, setForm] = useState(() => ({
+    ...emptyJob,
+    ...initialJob,
+    requirements: (initialJob?.requirements || []).join("\n"),
+  }));
   const [error, setError] = useState("");
   const [saving, setSaving] = useState(false);
 
