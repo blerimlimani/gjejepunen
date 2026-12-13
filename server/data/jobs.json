@@ -9,7 +9,11 @@
     "salary": "700 - 900 €",
     "postedAt": "2026-12-10",
     "description": "Monitor and maintain the company network, configure routers and switches, and support the NOC team.",
-    "requirements": ["CCNA or similar", "Basic knowledge of routing and switching", "Good English"]
+    "requirements": [
+      "CCNA or similar",
+      "Basic knowledge of routing and switching",
+      "Good English"
+    ]
   },
   {
     "id": 2,
@@ -21,7 +25,10 @@
     "salary": "500 - 650 €",
     "postedAt": "2026-12-09",
     "description": "Help users with hardware and software problems, set up workstations and manage tickets.",
-    "requirements": ["Windows and Office knowledge", "Good communication skills"]
+    "requirements": [
+      "Windows and Office knowledge",
+      "Good communication skills"
+    ]
   },
   {
     "id": 3,
@@ -33,7 +40,12 @@
     "salary": "900 - 1300 €",
     "postedAt": "2026-12-08",
     "description": "Build modern web apps with React and Tailwind for international clients.",
-    "requirements": ["React", "JavaScript (ES6+)", "Git", "Tailwind CSS is a plus"]
+    "requirements": [
+      "React",
+      "JavaScript (ES6+)",
+      "Git",
+      "Tailwind CSS is a plus"
+    ]
   },
   {
     "id": 4,
@@ -45,19 +57,26 @@
     "salary": "600 - 800 €",
     "postedAt": "2026-12-07",
     "description": "Install and maintain fiber and mobile network equipment in the field.",
-    "requirements": ["Driving licence B", "Basic fiber optic knowledge"]
+    "requirements": [
+      "Driving licence B",
+      "Basic fiber optic knowledge"
+    ]
   },
   {
     "id": 5,
     "title": "Backend Developer Intern (Node.js)",
-    "company": "CodeHub Kosovo",
+    "company": "CodeHub Kosova",
     "city": "Prishtinë",
     "category": "Developer",
     "type": "Internship",
     "salary": "300 €",
     "postedAt": "2026-12-06",
     "description": "Learn to build REST APIs with Node.js, Express and MongoDB in a real team.",
-    "requirements": ["JavaScript basics", "Wish to learn", "Git basics"]
+    "requirements": [
+      "JavaScript basics",
+      "Wish to learn",
+      "Git basics"
+    ]
   },
   {
     "id": 6,
@@ -69,6 +88,138 @@
     "salary": "1000 - 1400 €",
     "postedAt": "2026-12-05",
     "description": "Manage Linux and Windows servers, backups, and virtualization.",
-    "requirements": ["Linux", "VMware or Proxmox", "2+ years experience"]
+    "requirements": [
+      "Linux",
+      "VMware or Proxmox",
+      "2+ years experience"
+    ]
+  },
+  {
+    "id": 7,
+    "title": "Junior Cybersecurity Analyst",
+    "company": "SecureNet Balkan",
+    "city": "Prishtinë",
+    "category": "Cybersecurity",
+    "type": "Full-time",
+    "salary": "900 - 1200 €",
+    "postedAt": "2026-12-12",
+    "description": "Monitor security alerts, analyze logs and help respond to security incidents in a SOC team.",
+    "requirements": [
+      "Networking basics (TCP/IP)",
+      "Interest in security",
+      "Security+ or CCNA is a plus"
+    ]
+  },
+  {
+    "id": 8,
+    "title": "QA Tester",
+    "company": "Bit Factory",
+    "city": "Gjilan",
+    "category": "QA",
+    "type": "Full-time",
+    "salary": "550 - 750 €",
+    "postedAt": "2026-12-11",
+    "description": "Test web and mobile apps, write bug reports and work closely with developers.",
+    "requirements": [
+      "Attention to detail",
+      "Basic web knowledge",
+      "Good English"
+    ]
+  },
+  {
+    "id": 9,
+    "title": "DevOps Engineer",
+    "company": "CloudOps Kosova",
+    "city": "Prishtinë",
+    "category": "DevOps",
+    "type": "Remote",
+    "salary": "1500 - 2200 €",
+    "postedAt": "2026-12-11",
+    "description": "Build CI/CD pipelines, manage cloud infrastructure and automate deployments.",
+    "requirements": [
+      "Docker",
+      "Linux",
+      "AWS or Azure",
+      "2+ years experience"
+    ]
+  },
+  {
+    "id": 10,
+    "title": "NOC Engineer (Night Shift)",
+    "company": "IPNet Solutions",
+    "city": "Prishtinë",
+    "category": "Network",
+    "type": "Full-time",
+    "salary": "750 - 950 €",
+    "postedAt": "2026-12-10",
+    "description": "Monitor network performance 24/7, troubleshoot outages and escalate incidents.",
+    "requirements": [
+      "CCNA",
+      "Monitoring tools (Zabbix, PRTG)",
+      "Willing to work shifts"
+    ]
+  },
+  {
+    "id": 11,
+    "title": "Mobile Developer (React Native)",
+    "company": "AppNest",
+    "city": "Prizren",
+    "category": "Developer",
+    "type": "Full-time",
+    "salary": "1000 - 1500 €",
+    "postedAt": "2026-12-09",
+    "description": "Develop Android and iOS apps with React Native for local and international clients.",
+    "requirements": [
+      "React or React Native",
+      "JavaScript",
+      "Published app is a plus"
+    ]
+  },
+  {
+    "id": 12,
+    "title": "Data Analyst Intern",
+    "company": "InfoData Kosova",
+    "city": "Mitrovicë",
+    "category": "Data",
+    "type": "Internship",
+    "salary": "350 €",
+    "postedAt": "2026-12-08",
+    "description": "Clean and analyze data, build reports and dashboards for business teams.",
+    "requirements": [
+      "Excel",
+      "Basic SQL",
+      "Analytical thinking"
+    ]
+  },
+  {
+    "id": 13,
+    "title": "IT Support Specialist",
+    "company": "Gjakova Tech Center",
+    "city": "Gjakovë",
+    "category": "Helpdesk",
+    "type": "Part-time",
+    "salary": "400 €",
+    "postedAt": "2026-12-07",
+    "description": "Support office staff with computers, printers, email and network access.",
+    "requirements": [
+      "Windows and basic networking",
+      "Friendly attitude"
+    ]
+  },
+  {
+    "id": 14,
+    "title": "RF Optimization Engineer",
+    "company": "MobiTel Kosova",
+    "city": "Prishtinë",
+    "category": "Telecom",
+    "type": "Full-time",
+    "salary": "1100 - 1500 €",
+    "postedAt": "2026-12-06",
+    "description": "Analyze and optimize 4G/5G mobile network performance and coverage.",
+    "requirements": [
+      "Telecommunications degree",
+      "4G/5G knowledge",
+      "Drive test tools experience"
+    ]
   }
 ]

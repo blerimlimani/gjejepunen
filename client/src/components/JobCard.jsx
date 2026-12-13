@@ -1,9 +1,10 @@
 import { Link } from "react-router-dom";
+import { formatDate } from "../constants.js";
 
 export default function JobCard({ job }) {
   return (
     <Link
-      to={`/jobs/${job.id}`}
+      to={`/jobs/${job._id}`}
       className="block rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
     >
       <div className="flex items-start justify-between gap-2">
@@ -20,6 +21,7 @@ export default function JobCard({ job }) {
         <span>🏷️ {job.category}</span>
         <span>💶 {job.salary}</span>
       </div>
+      <p className="mt-3 text-xs text-slate-400">{formatDate(job.postedAt)}</p>
     </Link>
   );
 }

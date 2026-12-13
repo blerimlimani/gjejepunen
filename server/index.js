@@ -1,6 +1,7 @@
 import express from "express";
 import cors from "cors";
 import dotenv from "dotenv";
+import connectDB from "./config/db.js";
 import jobsRouter from "./routes/jobs.js";
 
 dotenv.config();
@@ -12,16 +13,17 @@ app.use(cors({ origin: process.env.CLIENT_URL || "http://localhost:5173" }));
 app.use(express.json());
 
 app.get("/api/health", (req, res) => {
-  res.json({ status: "ok", message: "Kosovo Tech Jobs API is running" });
+  res.json({ status: "ok", message: "GjejePunën API is running" });
 });
 
 app.use("/api/jobs", jobsRouter);
 
-// 404 for unknown API routes
 app.use((req, res) => {
   res.status(404).json({ message: "Route not found" });
 });
 
-app.listen(PORT, () => {
-  console.log(`Server running on http://localhost:${PORT}`);
+connectDB().then(() => {
+  app.listen(PORT, () => {
+    console.log(`Server running on http://localhost:${PORT}`);
+  });
 });

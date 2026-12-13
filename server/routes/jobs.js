@@ -1,35 +1,98 @@
 import { Router } from "express";
-import { readFileSync } from "fs";
-
-// Phase 1: jobs come from a JSON file. In Phase 2 this becomes MongoDB.
-const jobs = JSON.parse(
-  readFileSync(new URL("../data/jobs.json", import.meta.url), "utf-8")
-);
+import mongoose from "mongoose";
+import Job from "../models/Job.js";
 
 const router = Router();
 
-// GET /api/jobs?search=&city=&category=
-router.get("/", (req, res) => {
-  const { search = "", city = "", category = "" } = req.query;
-  const q = search.toLowerCase();
+// Escape special characters so the search text is safe in a regex
+const escapeRegex = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
-  const result = jobs.filter(
-    (job) =>
-      (!q ||
-        job.title.toLowerCase().includes(q) ||
-        job.company.toLowerCase().includes(q)) &&
-      (!city || job.city === city) &&
-      (!category || job.category === category)
-  );
+// Only these fields can be sent by the client
+const pickJobFields = (body) => {
+  const { title, company, city, category, type, salary, description, requirements } = body;
+  return { title, company, city, category, type, salary, description, requirements };
+};
 
-  res.json(result);
+// READ ALL  ->  GET /api/jobs?search=&city=&category=&type=
+router.get("/", async (req, res) => {
+  try {
+    const { search, city, category, type } = req.query;
+    const filter = {};
+
+    if (search) {
+      const regex = new RegExp(escapeRegex(search), "i");
+      filter.$or = [{ title: regex }, { company: regex }];
+    }
+    if (city) filter.city = city;
+    if (category) filter.category = category;
+    if (type) filter.type = type;
+
+    const jobs = await Job.find(filter).sort({ postedAt: -1 });
+    res.json(jobs);
+  } catch (err) {
+    res.status(500).json({ message: "Server error" });
+  }
 });
 
-// GET /api/jobs/:id
-router.get("/:id", (req, res) => {
-  const job = jobs.find((j) => j.id === Number(req.params.id));
-  if (!job) return res.status(404).json({ message: "Job not found" });
-  res.json(job);
+// READ ONE  ->  GET /api/jobs/:id
+router.get("/:id", async (req, res) => {
+  try {
+    if (!mongoose.isValidObjectId(req.params.id)) {
+      return res.status(404).json({ message: "Job not found" });
+    }
+    const job = await Job.findById(req.params.id);
+    if (!job) return res.status(404).json({ message: "Job not found" });
+    res.json(job);
+  } catch (err) {
+    res.status(500).json({ message: "Server error" });
+  }
+});
+
+// CREATE  ->  POST /api/jobs   (a company posts a new job)
+router.post("/", async (req, res) => {
+  try {
+    const job = await Job.create(pickJobFields(req.body));
+    res.status(201).json(job);
+  } catch (err) {
+    if (err.name === "ValidationError") {
+      return res.status(400).json({ message: err.message });
+    }
+    res.status(500).json({ message: "Server error" });
+  }
+});
+
+// UPDATE  ->  PUT /api/jobs/:id   (a company edits its job)
+router.put("/:id", async (req, res) => {
+  try {
+    if (!mongoose.isValidObjectId(req.params.id)) {
+      return res.status(404).json({ message: "Job not found" });
+    }
+    const job = await Job.findByIdAndUpdate(req.params.id, pickJobFields(req.body), {
+      new: true,
+      runValidators: true,
+    });
+    if (!job) return res.status(404).json({ message: "Job not found" });
+    res.json(job);
+  } catch (err) {
+    if (err.name === "ValidationError") {
+      return res.status(400).json({ message: err.message });
+    }
+    res.status(500).json({ message: "Server error" });
+  }
+});
+
+// DELETE  ->  DELETE /api/jobs/:id   (a company removes its job)
+router.delete("/:id", async (req, res) => {
+  try {
+    if (!mongoose.isValidObjectId(req.params.id)) {
+      return res.status(404).json({ message: "Job not found" });
+    }
+    const job = await Job.findByIdAndDelete(req.params.id);
+    if (!job) return res.status(404).json({ message: "Job not found" });
+    res.json({ message: "Job deleted" });
+  } catch (err) {
+    res.status(500).json({ message: "Server error" });
+  }
 });
 
 export default router;

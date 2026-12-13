@@ -1,6 +1,6 @@
-# KosovoTechJobs
+# GjejePunën
 
-A job board for IT & Telecom jobs in Kosovo, built with the MERN stack.
+Punë në IT & Telekom në Kosovë – a job board for IT and Telecom jobs in Kosova, built with the MERN stack.
 
 ## Tech stack
 - **Frontend:** React (Vite), React Router, Tailwind CSS
@@ -9,7 +9,7 @@ A job board for IT & Telecom jobs in Kosovo, built with the MERN stack.
 
 ## Project structure
 ```
-kosovo-tech-jobs/
+gjejepunen/
 ├── client/   → React frontend (port 5173)
 └── server/   → Express API (port 5000)
 ```
@@ -48,7 +48,8 @@ Open http://localhost:5173
 - [x] Search + filter by city and category
 - [x] Fake job data (JSON)
 - [x] Express server with /api/jobs routes
-- [ ] Add 6+ more jobs of your own to `jobs.json`
+- [x] Rename project to GjejePunën
+- [ ] Add 6+ more IT & Telecom jobs to `jobs.json`
 - [ ] Add a "Categories" section on the Home page
 - [ ] Add a filter by job type (Full-time / Internship / Remote)
 - [ ] Add an "About" page and link it in the Navbar
@@ -58,3 +59,6 @@ Open http://localhost:5173
 ### Phase 3 – Employer & job seeker features
 ### Phase 4 – Admin dashboard, emails, dark mode, AL/EN
 ### Phase 5 – Validation, security, tests, deployment
+
+## Author
+Blerim Limani – [GitHub](https://github.com/blerimlimani)

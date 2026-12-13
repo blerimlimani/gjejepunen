@@ -26,13 +26,13 @@ export default function Navbar() {
 
         <div className="hidden items-center gap-2 md:flex">
           <NavLink to="/" end className={linkClass}>Home</NavLink>
-          <NavLink to="/jobs" className={linkClass}>Jobs</NavLink>
+          <NavLink to="/jobs" end className={linkClass}>Jobs</NavLink>
           <NavLink to="/login" className={linkClass}>Login</NavLink>
           <Link
-            to="/register"
+            to="/post-job"
             className="rounded-md bg-blue-600 px-4 py-2 font-medium text-white hover:bg-blue-700"
           >
-            Register
+            + Post a job
           </Link>
         </div>
       </nav>
@@ -40,7 +40,8 @@ export default function Navbar() {
       {open && (
         <div className="border-t px-4 pb-3 md:hidden" onClick={() => setOpen(false)}>
           <NavLink to="/" end className={linkClass}>Home</NavLink>
-          <NavLink to="/jobs" className={linkClass}>Jobs</NavLink>
+          <NavLink to="/jobs" end className={linkClass}>Jobs</NavLink>
+          <NavLink to="/post-job" className={linkClass}>+ Post a job</NavLink>
           <NavLink to="/login" className={linkClass}>Login</NavLink>
           <NavLink to="/register" className={linkClass}>Register</NavLink>
         </div>
