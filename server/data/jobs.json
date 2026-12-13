@@ -1,0 +1,74 @@
+[
+  {
+    "id": 1,
+    "title": "Junior Network Engineer",
+    "company": "TelNet Kosova",
+    "city": "Prishtinë",
+    "category": "Network",
+    "type": "Full-time",
+    "salary": "700 - 900 €",
+    "postedAt": "2026-12-10",
+    "description": "Monitor and maintain the company network, configure routers and switches, and support the NOC team.",
+    "requirements": ["CCNA or similar", "Basic knowledge of routing and switching", "Good English"]
+  },
+  {
+    "id": 2,
+    "title": "Helpdesk Technician",
+    "company": "Dardania IT Solutions",
+    "city": "Prizren",
+    "category": "Helpdesk",
+    "type": "Full-time",
+    "salary": "500 - 650 €",
+    "postedAt": "2026-12-09",
+    "description": "Help users with hardware and software problems, set up workstations and manage tickets.",
+    "requirements": ["Windows and Office knowledge", "Good communication skills"]
+  },
+  {
+    "id": 3,
+    "title": "Frontend Developer (React)",
+    "company": "Pixel Studio",
+    "city": "Prishtinë",
+    "category": "Developer",
+    "type": "Remote",
+    "salary": "900 - 1300 €",
+    "postedAt": "2026-12-08",
+    "description": "Build modern web apps with React and Tailwind for international clients.",
+    "requirements": ["React", "JavaScript (ES6+)", "Git", "Tailwind CSS is a plus"]
+  },
+  {
+    "id": 4,
+    "title": "Telecom Field Technician",
+    "company": "Kosova Telekom Partner",
+    "city": "Pejë",
+    "category": "Telecom",
+    "type": "Full-time",
+    "salary": "600 - 800 €",
+    "postedAt": "2026-12-07",
+    "description": "Install and maintain fiber and mobile network equipment in the field.",
+    "requirements": ["Driving licence B", "Basic fiber optic knowledge"]
+  },
+  {
+    "id": 5,
+    "title": "Backend Developer Intern (Node.js)",
+    "company": "CodeHub Kosovo",
+    "city": "Prishtinë",
+    "category": "Developer",
+    "type": "Internship",
+    "salary": "300 €",
+    "postedAt": "2026-12-06",
+    "description": "Learn to build REST APIs with Node.js, Express and MongoDB in a real team.",
+    "requirements": ["JavaScript basics", "Wish to learn", "Git basics"]
+  },
+  {
+    "id": 6,
+    "title": "System Administrator",
+    "company": "Ferizaj Data Center",
+    "city": "Ferizaj",
+    "category": "Network",
+    "type": "Full-time",
+    "salary": "1000 - 1400 €",
+    "postedAt": "2026-12-05",
+    "description": "Manage Linux and Windows servers, backups, and virtualization.",
+    "requirements": ["Linux", "VMware or Proxmox", "2+ years experience"]
+  }
+]
