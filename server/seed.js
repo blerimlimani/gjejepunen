@@ -3,6 +3,7 @@ import dotenv from "dotenv";
 import { readFileSync } from "fs";
 import Job from "./models/Job.js";
 import User from "./models/User.js";
+import Application from "./models/Application.js";
 import { getMongoUri } from "./config/db.js";
 
 dotenv.config();
@@ -28,6 +29,7 @@ async function seed() {
     });
   }
 
+  await Application.deleteMany(); // old applications point to old jobs
   await Job.deleteMany(); // start clean (users are kept)
   const data = jobs.map(({ id, ...rest }) => ({ ...rest, postedBy: demo._id }));
   await Job.insertMany(data);

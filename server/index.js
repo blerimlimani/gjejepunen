@@ -4,6 +4,7 @@ import dotenv from "dotenv";
 import connectDB from "./config/db.js";
 import jobsRouter from "./routes/jobs.js";
 import authRouter from "./routes/auth.js";
+import applicationsRouter from "./routes/applications.js";
 
 dotenv.config();
 
@@ -24,6 +25,7 @@ app.get("/api/health", (req, res) => {
 
 app.use("/api/auth", authRouter);
 app.use("/api/jobs", jobsRouter);
+app.use("/api/applications", applicationsRouter);
 
 app.use((req, res) => {
   res.status(404).json({ message: "Route not found" });

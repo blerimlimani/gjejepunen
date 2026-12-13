@@ -12,6 +12,7 @@ export default function Navbar() {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
   const isEmployer = user?.role === "employer";
+  const isJobseeker = user?.role === "jobseeker";
 
   const handleLogout = () => {
     logout();
@@ -37,6 +38,7 @@ export default function Navbar() {
           <NavLink to="/" end className={linkClass}>Home</NavLink>
           <NavLink to="/jobs" end className={linkClass}>Jobs</NavLink>
           {isEmployer && <NavLink to="/my-jobs" className={linkClass}>My jobs</NavLink>}
+          {isJobseeker && <NavLink to="/my-applications" className={linkClass}>My applications</NavLink>}
 
           {user ? (
             <>
@@ -68,6 +70,7 @@ export default function Navbar() {
           <NavLink to="/" end className={linkClass}>Home</NavLink>
           <NavLink to="/jobs" end className={linkClass}>Jobs</NavLink>
           {isEmployer && <NavLink to="/my-jobs" className={linkClass}>My jobs</NavLink>}
+          {isJobseeker && <NavLink to="/my-applications" className={linkClass}>My applications</NavLink>}
           {(isEmployer || !user) && <NavLink to="/post-job" className={linkClass}>+ Post a job</NavLink>}
           {user ? (
             <button onClick={handleLogout} className="block px-3 py-2 font-medium text-red-600">

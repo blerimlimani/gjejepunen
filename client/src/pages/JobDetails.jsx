@@ -1,26 +1,36 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { Loading, ErrorMessage } from "../components/Status.jsx";
-import { getJob, deleteJob } from "../api.js";
+import ApplyForm from "../components/ApplyForm.jsx";
+import StatusBadge from "../components/StatusBadge.jsx";
+import { getJob, deleteJob, getApplicationStatus } from "../api.js";
 import { formatDate } from "../constants.js";
 import { useAuth } from "../context/AuthContext.jsx";
 
 export default function JobDetails() {
   const { id } = useParams();
   const navigate = useNavigate();
+  const { user } = useAuth();
   const [job, setJob] = useState(null);
   const [error, setError] = useState("");
-  const { user } = useAuth();
+  const [application, setApplication] = useState(null); // { applied, status }
+  const [showForm, setShowForm] = useState(false);
 
   useEffect(() => {
     getJob(id).then(setJob).catch((err) => setError(err.message));
   }, [id]);
 
+  // Job seekers: check if they already applied
+  useEffect(() => {
+    if (user?.role !== "jobseeker") return;
+    getApplicationStatus(id).then(setApplication).catch(() => {});
+  }, [id, user]);
+
   const handleDelete = async () => {
     if (!confirm("Are you sure you want to delete this job?")) return;
     try {
-      await deleteJob(id); // DELETE /api/jobs/:id
-      navigate("/jobs");
+      await deleteJob(id);
+      navigate("/my-jobs");
     } catch (err) {
       setError(err.message);
     }
@@ -43,14 +53,17 @@ export default function JobDetails() {
             <p className="mt-1 text-lg text-slate-500">{job.company}</p>
           </div>
           {isOwner && (
-          <div className="flex gap-2">
-            <Link to={`/jobs/${id}/edit`} className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium hover:bg-slate-50">
-              Edit
-            </Link>
-            <button onClick={handleDelete} className="rounded-lg border border-red-300 px-4 py-2 text-sm font-medium text-red-600 hover:bg-red-50">
-              Delete
-            </button>
-          </div>
+            <div className="flex flex-wrap gap-2">
+              <Link to={`/my-jobs/${id}/applications`} className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700">
+                Applicants
+              </Link>
+              <Link to={`/jobs/${id}/edit`} className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium hover:bg-slate-50">
+                Edit
+              </Link>
+              <button onClick={handleDelete} className="rounded-lg border border-red-300 px-4 py-2 text-sm font-medium text-red-600 hover:bg-red-50">
+                Delete
+              </button>
+            </div>
           )}
         </div>
 
@@ -75,13 +88,44 @@ export default function JobDetails() {
 
         <p className="mt-6 text-sm text-slate-400">Posted on {formatDate(job.postedAt)}</p>
 
-        {user?.role !== "employer" && (
+        {/* ---------- Apply section ---------- */}
+        {!user && (
           <button
+            onClick={() => navigate("/login", { state: { from: `/jobs/${id}` } })}
             className="mt-6 w-full rounded-lg bg-blue-600 py-3 font-medium text-white hover:bg-blue-700"
-            onClick={() => (user ? alert("Applying will work in Phase 3!") : navigate("/login"))}
           >
-            {user ? "Apply now" : "Login to apply"}
+            Login to apply
           </button>
+        )}
+
+        {user?.role === "jobseeker" && application?.applied && (
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-lg bg-green-50 p-4">
+            <p className="font-medium text-green-800">✓ You applied to this job</p>
+            <div className="flex items-center gap-3">
+              <StatusBadge status={application.status} />
+              <Link to="/my-applications" className="text-sm text-blue-600 hover:underline">My applications</Link>
+            </div>
+          </div>
+        )}
+
+        {user?.role === "jobseeker" && application && !application.applied && (
+          showForm ? (
+            <ApplyForm
+              jobId={id}
+              onCancel={() => setShowForm(false)}
+              onApplied={(status) => {
+                setApplication({ applied: true, status });
+                setShowForm(false);
+              }}
+            />
+          ) : (
+            <button
+              onClick={() => setShowForm(true)}
+              className="mt-6 w-full rounded-lg bg-blue-600 py-3 font-medium text-white hover:bg-blue-700"
+            >
+              Apply now
+            </button>
+          )
         )}
       </div>
     </section>

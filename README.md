@@ -18,9 +18,9 @@ gjejepunen/
 │       └── pages/         → Home, Jobs, JobDetails, PostJob, EditJob...
 └── server/                → Express API (port 5000)
     ├── config/db.js       → MongoDB connection
-    ├── models/            → Job and User schemas
-    ├── middleware/auth.js → checks the JWT token
-    ├── routes/            → auth and jobs routes
+    ├── models/            → Job, User and Application schemas
+    ├── middleware/        → JWT check (auth.js) and CV upload (upload.js)
+    ├── routes/            → auth, jobs and applications routes
     ├── data/jobs.json     → sample jobs
     └── seed.js            → loads sample jobs into MongoDB
 ```
@@ -58,6 +58,13 @@ Open http://localhost:5173
 | POST | /api/jobs | Create a job (employer token) |
 | PUT | /api/jobs/:id | Update own job (employer token) |
 | DELETE | /api/jobs/:id | Delete own job (employer token) |
+| POST | /api/applications/:jobId | Apply with CV (PDF) + message (job seeker) |
+| GET | /api/applications/mine | My applications (job seeker) |
+| GET | /api/applications/status/:jobId | Did I apply to this job? |
+| DELETE | /api/applications/:id | Withdraw a pending application (job seeker) |
+| GET | /api/applications/job/:jobId | Applicants for my job (employer) |
+| PATCH | /api/applications/:id/status | Change status (employer) |
+| GET | /api/applications/:id/cv | Open the CV (applicant or employer) |
 
 **Demo employer** (created by `npm run seed`): `demo@gjejepunen.com` / `demo1234`
 
@@ -79,7 +86,12 @@ Open http://localhost:5173
 - [x] Only employers can post jobs, and only the owner can edit/delete them
 - [x] "My jobs" page for employers
 
-### Phase 3 – Employer & job seeker features
+### Phase 3 – Applications ✅
+- [x] Job seekers apply with a CV (PDF, max 2 MB, stored in MongoDB) and a message
+- [x] One application per job, withdraw while Pending
+- [x] "My applications" page with status
+- [x] Employers see applicants per job, open CVs, and set status (Pending / Reviewed / Accepted / Rejected)
+- [x] Applicant count on "My jobs"
 ### Phase 4 – Admin dashboard, emails, dark mode, AL/EN
 ### Phase 5 – Validation, security, tests, deployment
 

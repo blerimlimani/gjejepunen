@@ -55,7 +55,10 @@ export default function MyJobs() {
                 📍 {job.city} · {job.type} · {formatDate(job.postedAt)}
               </p>
             </div>
-            <div className="flex gap-2">
+            <div className="flex flex-wrap gap-2">
+              <Link to={`/my-jobs/${job._id}/applications`} className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700">
+                {job.applicationsCount} applicant{job.applicationsCount === 1 ? "" : "s"}
+              </Link>
               <Link to={`/jobs/${job._id}/edit`} className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium hover:bg-slate-50">
                 Edit
               </Link>

@@ -1,6 +1,7 @@
 import { Router } from "express";
 import mongoose from "mongoose";
 import Job from "../models/Job.js";
+import Application from "../models/Application.js";
 import { protect, allowRoles } from "../middleware/auth.js";
 
 const router = Router();
@@ -57,8 +58,16 @@ router.get("/", async (req, res) => {
 // (must be above "/:id", otherwise "mine" would be read as an id)
 router.get("/mine", protect, allowRoles("employer"), async (req, res) => {
   try {
-    const jobs = await Job.find({ postedBy: req.user._id }).sort({ postedAt: -1 });
-    res.json(jobs);
+    const jobs = await Job.find({ postedBy: req.user._id }).sort({ postedAt: -1 }).lean();
+
+    // Count applicants for each job
+    const counts = await Application.aggregate([
+      { $match: { job: { $in: jobs.map((j) => j._id) } } },
+      { $group: { _id: "$job", count: { $sum: 1 } } },
+    ]);
+    const countByJob = Object.fromEntries(counts.map((c) => [c._id.toString(), c.count]));
+
+    res.json(jobs.map((j) => ({ ...j, applicationsCount: countByJob[j._id.toString()] || 0 })));
   } catch (err) {
     res.status(500).json({ message: "Server error" });
   }
@@ -112,6 +121,7 @@ router.delete("/:id", protect, allowRoles("employer"), async (req, res) => {
   try {
     const job = await findOwnJob(req, res);
     if (!job) return;
+    await Application.deleteMany({ job: job._id }); // remove its applications too
     await job.deleteOne();
     res.json({ message: "Job deleted" });
   } catch (err) {
