@@ -15,6 +15,8 @@ const jobSchema = new mongoose.Schema(
     description: { type: String, required: true },
     requirements: [String],
     postedAt: { type: Date, default: Date.now },
+    // The employer who posted this job
+    postedBy: { type: mongoose.Schema.Types.ObjectId, ref: "User" },
   },
   { timestamps: true }
 );
