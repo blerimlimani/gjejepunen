@@ -13,7 +13,7 @@ export default function Navbar() {
     <header className="sticky top-0 z-10 border-b border-slate-200 bg-white">
       <nav className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
         <Link to="/" className="text-xl font-bold text-blue-600">
-          KosovoTech<span className="text-slate-800">Jobs</span>
+          GjejePun<span className="text-slate-800">ën</span>
         </Link>
 
         <button

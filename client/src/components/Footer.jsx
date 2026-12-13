@@ -2,7 +2,7 @@ export default function Footer() {
   return (
     <footer className="border-t border-slate-200 bg-white">
       <div className="mx-auto max-w-6xl px-4 py-6 text-center text-sm text-slate-500">
-        © {new Date().getFullYear()} KosovoTechJobs · IT & Telecom jobs in Kosovo
+        © {new Date().getFullYear()} GjejePunën · Punë në IT & Telekom në Kosovë
       </div>
     </footer>
   );

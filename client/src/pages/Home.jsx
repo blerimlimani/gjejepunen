@@ -17,7 +17,7 @@ export default function Home() {
       <section className="bg-gradient-to-br from-blue-600 to-blue-800 text-white">
         <div className="mx-auto max-w-6xl px-4 py-20 text-center">
           <h1 className="text-4xl font-bold md:text-5xl">
-            Find your next IT & Telecom job in Kosovo
+            Find your next IT & Telecom job in Kosova
           </h1>
           <p className="mx-auto mt-4 max-w-2xl text-blue-100">
             Network, helpdesk, developer and telecom jobs in one place.
